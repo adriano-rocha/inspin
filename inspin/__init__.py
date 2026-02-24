@@ -7,6 +7,7 @@ app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///community.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SECRET_KEY"] = "0d91e78be1e4cc15563028e0ba8ab687"
+app.config["UPLOAD_FOLDER"] = "static/posts_photos"
 
 database = SQLAlchemy(app)
 bcrypt = Bcrypt(app)

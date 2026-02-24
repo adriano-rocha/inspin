@@ -7,10 +7,24 @@
 
 {% block body %}
 <body>
-    <h1>User profile: {{ user }}</h1>
 
-    <a href="{{ url_for('homepage')}}">Exit</a>
+<h1>User profile: {{ user.username }}</h1>    
+
+{% if form %}
+<form method="Post" enctype="multipart/form-data">
+    {{ form.csrf_token }}
+
+    {{ form.foto() }}
+    {{ form.button_confirm() }}
+</form>
+{% endif %}    
+
+
+<a href="{{ url_for('logout')}}">Exit</a>
+
+{% for photo in user.photos %}
+    <img src="{{ url_for('static', filename='posts_photos/{}'.format(photo.image)) }}">
+{% endfor %}
+
 </body>
-{% block body %}
-
 {% endblock %}
