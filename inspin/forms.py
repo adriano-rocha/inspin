@@ -5,7 +5,7 @@ from inspin.models import User
 
 class FormLogin(FlaskForm):
     email = StringField("E-mail", validators=[DataRequired(), Email()])
-    password = PasswordField("Password")
+    password = PasswordField("Password", validators=[DataRequired()])  
     button_confirm = SubmitField("Login")
 
 class FormCreateAccount(FlaskForm):
@@ -14,13 +14,12 @@ class FormCreateAccount(FlaskForm):
     password = PasswordField("Password", validators=[DataRequired(), Length(6, 20)])
     confirm_password = PasswordField("Confirm Password", validators=[DataRequired(), EqualTo("password")])
     button_confirm = SubmitField("Create Account")
-
-def validate_email(self, email):
-    user = User.query.filter_by(email=email.data).first()
-    if user:
-        return ValidationError("Email already registered, please log in to continue.")
+    
+    def validate_email(self, email): 
+        user = User.query.filter_by(email=email.data).first()
+        if user:
+            raise ValidationError("Email already registered, please log in to continue.")
     
 class FormPhoto(FlaskForm):
     photo = FileField("Photo", validators=[DataRequired()])
     button_confirm = SubmitField("Send")
-
